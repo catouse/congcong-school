@@ -1,0 +1,58 @@
+name: Sync fork
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: '仅检查上游更新'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency: sync-fork
+
+jobs:
+  sync:
+    if: github.repository_owner == 'catouse'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 检查并同步上游默认分支
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.check_only }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          info=$(gh api "$repo")
+          if ! jq -e '.fork' <<< "$info" >/dev/null; then
+            echo '当前仓库不是 Fork，已跳过。'
+            exit 0
+          fi
+
+          branch=$(jq -er '.default_branch' <<< "$info")
+          if [[ "$GITHUB_REF" != "refs/heads/$branch" ]]; then
+            echo '请从默认分支运行。'
+            exit 0
+          fi
+          if [[ "$branch" != "$(jq -er '.parent.default_branch' <<< "$info")" ]]; then
+            echo '::error::Fork 与上游的默认分支名称不同，请手动确认同步目标。'
+            exit 1
+          fi
+
+          parent=$(jq -er '.parent.owner.login' <<< "$info")
+          ref=$(jq -r '.default_branch | @uri' <<< "$info")
+          # 以上游为基准，behind_by 只统计 Fork 缺少的提交。
+          comparison="$parent:$ref...$GITHUB_REPOSITORY_OWNER:$ref"
+          behind=$(gh api "$repo/compare/$comparison?per_page=1" | jq -er '.behind_by | numbers')
+          echo "$GITHUB_REPOSITORY 的默认分支落后上游 $behind 个提交。"
+          if [[ "$behind" == 0 || "$CHECK_ONLY" == true ]]; then
+            exit 0
+          fi
+
+          gh api --method POST "$repo/merge-upstream" -f "branch=$branch" --jq '.message'
