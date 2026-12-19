@@ -70,9 +70,19 @@ function audioRel(text: string): string {
 }
 
 let audioIndex: Set<string> | null = null;
+// A Pages build has the verified release inventory, without local media files.
+let releaseImages: Set<string> | undefined;
+let releasePages: Record<string, Record<string, PagesInfo>> | undefined;
 
 async function buildAudioIndex(): Promise<Set<string>> {
   if (audioIndex) return audioIndex;
+  if (process.env.STUDY_MEDIA_INDEX) {
+    const media = JSON.parse(await fs.readFile(process.env.STUDY_MEDIA_INDEX, "utf8"));
+    releaseImages = new Set<string>(media.images);
+    releasePages = media.pages;
+    audioIndex = new Set<string>(media.audio);
+    return audioIndex;
+  }
   const set = new Set<string>();
   if (!existsSync(AUDIO_ROOT)) {
     audioIndex = set;
@@ -221,6 +231,7 @@ interface PagesInfo {
 }
 
 async function loadPagesMapping(bookId: string): Promise<Map<string, PagesInfo>> {
+  if (releasePages) return new Map(Object.entries(releasePages[bookId] ?? {}));
   const file = path.join(PAGES_ROOT, bookId, "pages.json");
   if (!existsSync(file)) return new Map();
   try {
@@ -437,7 +448,8 @@ async function buildStories(): Promise<Set<string>> {
 
         // check for story image
         const imgPath = path.join(STORY_IMAGES_ROOT, bookId, `${s.id}.jpg`);
-        const image = existsSync(imgPath) ? `/story-images/${bookId}/${s.id}.jpg` : undefined;
+        const imageUrl = `/story-images/${bookId}/${s.id}.jpg`;
+        const image = (releaseImages?.has(imageUrl) ?? existsSync(imgPath)) ? imageUrl : undefined;
 
         return {
           id: s.id,
