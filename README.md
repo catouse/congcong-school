@@ -94,26 +94,24 @@
 
 </details>
 
-### iOS 原生界面 · 历史素材
+### iPhone 与 iPad 原生界面 · 1.0 (6)
 
-以下保留原有 iOS 截图，与上方新采集的 Web 画面分别标示；本轮未重新运行 iOS 构建。
+跟着聪聪从地图开始一节课。在数学练习中点选楼层、拖动数轴、移动珠子或拼搭图形。当天有到期错题时，学习地图还会推荐当前课本的专项练习，每轮最多 5 题。iPad 宽窗口在地图旁显示每日任务和本周学习进度，缩窄窗口后可以从底部切换页面。下图来自原生 App 在模拟器中的实际运行画面。
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/ios/home.jpg" width="180" /><br/><b>学习路径</b></td>
-    <td align="center"><img src="docs/screenshots/ios/feedback.jpg" width="180" /><br/><b>答题反馈</b></td>
-    <td align="center"><img src="docs/screenshots/ios/shop.jpg" width="180" /><br/><b>商店</b></td>
-    <td align="center"><img src="docs/screenshots/ios/profile.jpg" width="180" /><br/><b>我的</b></td>
+    <td align="center"><img src="docs/screenshots/ios-1.0-6/home.png" width="190" alt="数学课本的学习地图" /><br/><b>学习地图</b></td>
+    <td align="center"><img src="docs/screenshots/ios-1.0-6/question.png" width="190" alt="聪聪和数学选择题" /><br/><b>课堂练习</b></td>
+    <td align="center"><img src="docs/screenshots/ios-1.0-6/result.png" width="190" alt="星级、经验值和奖励" /><br/><b>通关奖励</b></td>
+    <td align="center"><img src="docs/screenshots/ios-1.0-6/downloads.png" width="190" alt="搜索离线课本，查看课本与音频大小" /><br/><b>下载管理</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/ios/reader.jpg" width="180" /><br/><b>课文听读</b></td>
-    <td align="center"><img src="docs/screenshots/ios/review.jpg" width="180" /><br/><b>错题本</b></td>
-    <td align="center"><img src="docs/screenshots/ios/profile-quests.jpg" width="180" /><br/><b>每日任务 · 周报</b></td>
-    <td align="center"><img src="docs/screenshots/ios/dark.jpg" width="180" /><br/><b>深色模式</b></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/ios-1.0-6/ipad.png" width="390" alt="宽窗口下的学习路线和今日任务" /><br/><b>iPad 学习页</b></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/ios-1.0-6/shop.png" width="390" alt="iPad 商店陈列原版聪聪和十一款新装扮" /><br/><b>iPad 宝石商店</b></td>
   </tr>
 </table>
 
-> 全部 12 张界面截图与说明见 [`docs/ios-ux-gallery.html`](docs/ios-ux-gallery.html)（本地打开即可，支持点击放大）。
+原版聪聪和 11 套装扮都会眨眼、挥手、跟随朗读音量开合嘴巴，答对时跳起摘星，答错时停下来想一想。点开商店里的装扮可以预览这些动作。[查看角色图集](apps/mobile/ARTWORK.md) · [上架准备与验证范围](apps/mobile/APPSTORE.md) · [历史截图](docs/ios-ux-gallery.html)
 
 ---
 
@@ -160,8 +158,8 @@
 **全新部署**：
 
 ```sh
-git clone --branch main https://github.com/wuwangzhang1216/ChinaTextbookStudyFree.git
-cd ChinaTextbookStudyFree
+git clone --branch main https://github.com/wuwangzhang1216/congcong-school.git
+cd congcong-school
 docker compose build --build-arg ASSETS_RELEASE=v1.8.3
 docker compose up -d --no-build --wait --wait-timeout 120
 ```
@@ -197,13 +195,13 @@ docker compose exec -T web wget -q -O - http://127.0.0.1:8080/healthz
 以下步骤启动当前线上版本。需要 Node.js 20+、Python 3.9+，以及带 `libmp3lame` 的 FFmpeg；请将 Python 和 FFmpeg 加入系统 PATH。
 
 ```bash
-git clone --branch main https://github.com/wuwangzhang1216/ChinaTextbookStudyFree.git
-cd ChinaTextbookStudyFree
+git clone --branch main https://github.com/wuwangzhang1216/congcong-school.git
+cd congcong-school
 ```
 
 ### 2. 下载或升级完整资源
 
-音频、图片和配套数据通过 [v1.8.3 Release](https://github.com/wuwangzhang1216/ChinaTextbookStudyFree/releases/tag/v1.8.3) 分发。音频按体积分为多个独立 ZIP，每个不超过 1.4 GB；新版安装器先逐文件校验已有资源，仅下载需要更新的分包，解压后再次核验，已有目录也会正常更新。
+音频、图片和配套数据通过 [v1.8.3 Release](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.8.3) 分发。音频按体积分为多个独立 ZIP，每个不超过 1.4 GB；新版安装器先逐文件校验已有资源，仅下载需要更新的分包，解压后再次核验，已有目录也会正常更新。
 
 ```bash
 # macOS / Linux：在仓库根目录执行
@@ -235,9 +233,9 @@ python3 -m http.server 8080 --directory ChinaStudyFree-site
 
 ### 电脑、手机与部署
 
-电脑使用侧栏和宽屏阅读布局，手机使用底部导航和单列阅读。此前线上版本已检查 23 类页面 × 7 种尺寸（320×568 至 1920×1080），并测试完整答题、阅读、刷新恢复、错题、商店和家长时间限制。2026-10-05 的 `main` 更新另通过 45 项线上 HTTP 检查、完整文件与媒体引用核对，并验证 320、390 和 1440 像素宽度的课程讲解播放与边框进度。手机尺寸模拟不等于真机验收：真实 iPhone/Android、抖音内置浏览器的播放和麦克风权限仍需复核。详见 [Web 深测报告](https://github.com/wuwangzhang1216/ChinaTextbookStudyFree/blob/codex/publish-tested-web/docs/web-deep-qa-2026-10-03.md)。
+电脑使用侧栏和宽屏阅读布局，手机使用底部导航和单列阅读。此前线上版本已检查 23 类页面 × 7 种尺寸（320×568 至 1920×1080），并测试完整答题、阅读、刷新恢复、错题、商店和家长时间限制。2026-10-05 的 `main` 更新另通过 45 项线上 HTTP 检查、完整文件与媒体引用核对，并验证 320、390 和 1440 像素宽度的课程讲解播放与边框进度。手机尺寸模拟不等于真机验收：真实 iPhone/Android、抖音内置浏览器的播放和麦克风权限仍需复核。详见 [Web 深测报告](https://github.com/wuwangzhang1216/congcong-school/blob/codex/publish-tested-web/docs/web-deep-qa-2026-10-03.md)。
 
-线上使用东京区域的私有 S3 + CloudFront HTTPS，使用 AWS 提供的链接；没有 EC2/Lightsail、数据库或业务后端。按存储、请求和流量计费，没有 $7.50/月的服务器固定费用。部署步骤见 [AWS Web 部署说明](https://github.com/wuwangzhang1216/ChinaTextbookStudyFree/blob/main/docs/aws-web-deployment.md)。
+线上使用东京区域的私有 S3 + CloudFront HTTPS，使用 AWS 提供的链接；没有 EC2/Lightsail、数据库或业务后端。按存储、请求和流量计费，没有 $7.50/月的服务器固定费用。部署步骤见 [AWS Web 部署说明](https://github.com/wuwangzhang1216/congcong-school/blob/main/docs/aws-web-deployment.md)。
 
 ### 4. 运行 iOS 端
 
@@ -250,9 +248,10 @@ xcodegen generate          # 生成 .xcodeproj
 open ChinaTextbookStudy.xcodeproj
 ```
 
-在 Xcode 里选 iPhone / iPad 模拟器，Cmd+R 即可运行。App 内置一本数学书（一年级上册 + 第一节课的 TTS 音频）作为离线种子，无需网络就能体验完整流程。
+在 Xcode 里选 iPhone / iPad 模拟器，Cmd+R 即可运行。App 内置一年级数学上册的旧版与 2026 修订版数据，以及各自第一课和修订版起始活动的 AAC 音频；新手引导优先展示当前教材，选新版一年级数学也能离线开始第一课。当前源码配套 v1.8.3 的 85 册目录，支持六三制和五四制。其他课本与完整音频按需下载。从「切换课本」「我的」或「设置」进入「下载管理」，可以按册排队、取消、重试和移除离线资源。升级种子包会保留已下载教材和音频。
 
 **iOS 端特点：**
+- **聪聪学堂原生 UX 升级**：四步新手引导、首页继续学习、带文字的导航、可筛选的错题与阅读列表、固定阅读操作区、可直接返回路线的结算；支持动态字体和 iPad 分栏。实际截图与验收结果见 [iOS UX 图库](docs/ios-ux-gallery.html)。
 
 - SwiftUI 原生（非 React Native），支持 iPhone + iPad（iPad 自动分栏布局）
 - 域逻辑（SRS / 判分 / 成就 / 宝箱 / 吉祥物）从 `packages/core` 逐文件对译为 Swift
@@ -300,7 +299,7 @@ open ChinaTextbookStudy.xcodeproj
 
 ### 5. （可选）运行数据生成 Pipeline
 
-本次新增26册的版次、目录、来源与审校范围见[五四制核对报告](docs/five-four-2026-10-27/README.md)；原题库恢复的历史记录见[旧版审计](docs/content-audit-v1.4.3.md)。语文课外阅读的历史难度校准与修订流程见 [内容质量审计与升级说明](https://github.com/wuwangzhang1216/ChinaTextbookStudyFree/blob/codex/publish-tested-web/docs/content-quality-review.md)。
+本次新增26册的版次、目录、来源与审校范围见[五四制核对报告](docs/five-four-2026-10-27/README.md)；原题库恢复的历史记录见[旧版审计](docs/content-audit-v1.4.3.md)。语文课外阅读的历史难度校准与修订流程见 [内容质量审计与升级说明](https://github.com/wuwangzhang1216/congcong-school/blob/codex/publish-tested-web/docs/content-quality-review.md)。
 
 中文补音当前使用 Edge TTS，默认并发 4、每秒最多启动 2 次合成（含重试），失败按指数退避。下面的生成命令只用于修改内容后的重新生成；安装和构建现成 Release 不需要调用在线 TTS。改写内容应先完成样例审阅，再同步文本、配图、音频，并保留原数据备份。
 
@@ -450,7 +449,7 @@ ChinaStudyFree/
 - [x] 留存机制（每日任务 / 本周报告 / 连胜提醒推送）
 - [x] 语文扩展阅读升级；当前全库结构、资源与覆盖审计已公开，见 [审计报告](docs/content-audit-v1.4.3.md)
 - [x] 中文 Edge TTS 补齐与全部已知旧 GPT 音频替换，完整性及实际播放验证通过
-- [x] [修正版完整材料包 v1.4.3-content-restored](https://github.com/wuwangzhang1216/ChinaTextbookStudyFree/releases/tag/v1.4.3-content-restored)：恢复题库、Edge 音频分包、页面、数据、校验清单与安装说明
+- [x] [修正版完整材料包 v1.4.3-content-restored](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.4.3-content-restored)：恢复题库、Edge 音频分包、页面、数据、校验清单与安装说明
 - [x] [Docker 家庭 / 校园内网部署](docs/docker.md)：新版全新构建、旧版升级及中文音频播放验证通过（ARM64）
 - [x] 二年级上册数学 2026 秋版（28 课、168 题），保留旧版路由与进度
 - [x] 同一浏览器多孩子学习档案，以及学习记录手动备份导出 / 导入
