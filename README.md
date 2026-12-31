@@ -8,7 +8,7 @@
 
 支持 iOS / iPadOS 17 及以上。[代码采用 MIT 许可](LICENSE)，[AI 学习资料仅限非商业使用](CONTENT-LICENSE.md)。
 
-> 下方展示的是 iOS 开发版在模拟器上的运行画面。App Store 版本和 `main` 分支的功能与[教材范围](#教材与语音)可能与截图所示版本不同。
+> **App Store 1.2 已上线**（2026 年 12 月 30 日，北京时间）。新增三年级上册北师大版数学、沪教版英语，书架共 [97 册](#教材与语音)。答题时可以听到鼓励，桌面和锁屏小组件可以查看连胜天数。下图为开发版模拟器截图。
 
 ## 在 iPhone 上学第一课
 
@@ -47,26 +47,36 @@
 
 ![iPad 横屏学习页，课本导航、单元地图、每日任务和本周报告并排显示](docs/showcase/ios/ipad.webp)
 
-[查看 iPhone 和 iPad 截图](docs/showcase/ios/README.md) · [聪聪的 11 套装扮](apps/mobile/ARTWORK.md)
+[查看 iPhone 和 iPad 截图](docs/showcase/ios/README.md) · [聪聪的 12 套造型](apps/mobile/ARTWORK.md)
 
 ## 教材与语音
 
-截图中的 iOS 开发版配套 [v1.9.1 教材与语音包](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.1-ios-resources)。**内置一年级上册数学的旧版和修订版，含完整练习与语音**。其余 93 册按需下载。在「我的 → 下载管理」里搜索年级、学科或书名，下载完成后就能离线使用。移除下载会保留学习记录。
+[1.3（21）已提交审核](apps/mobile/store-next/1.3-21/README.md)。Apple 对 iPhone 14 Pro Max 的统计显示，首装下载量由 1.2 的 1,636.2 MB 降至 40.3 MB。教材单独下载，实际大小因机型和选书而异。
+
+商店版 1.2 随包提供四册教材。开发版改为 **97 册全部按需下载**，首次安装只带书目、通用素材和 18 道离线数感练习。选书时可查看下载大小，下载后可以离线学习。可在「我的 → 下载管理」单独移除任意一册，学习记录和错题会保留。
 
 | 学科 | 六三制 | 五四制 | 册数 |
 | --- | --- | --- | ---: |
-| 数学 | 人教版，一至六年级 | 青岛版，一至五年级 | 31 |
+| 数学 | 人教版，一至六年级，另有北师大版三上 | 青岛版，一至五年级 | 32 |
 | 语文 | 统编版，一至六年级 | 一至五年级专题练习 | 25 |
-| 英语 | 人教版 PEP，三至六年级，另有精通版五上 | 鲁科版，三至五年级 | 16 |
+| 英语 | 人教版 PEP，三至六年级，另有精通版五上和沪教版三上 | 鲁科版，三至五年级 | 17 |
 | 科学 | 教科版，一至六年级 | 青岛版，一至五年级 | 23 |
 
-共 **95 册**，六三制 59 册，五四制 36 册，合计包含 14 册兼容旧版。5,158 节常规课有 32,108 道练习，721 组单元挑战有 7,452 道题。题干、选项和解析均配有语音。部分语文和英语课本另有插画故事，共 284 篇。跨教材复用的内容按册统计，五四制语文按单元选编练习和听读。
+[新增三年级上册两册教材](docs/grade-three-editions.md)，含 504 道课堂练习与挑战题、80 篇故事和 640 道阅读理解题。
 
-[下载 v1.9.1 逐册目录（JSON）](https://github.com/wuwangzhang1216/congcong-school/releases/download/v1.9.1-ios-resources/seed-index.json) · [五四制教材来源](docs/five-four-2026-10-27/README.md) · [五四制语文与精通英语补充说明](docs/local-content-2026-12-22.md)
+全书架 **97 册**，其中六三制 61 册、五四制 36 册，包含 14 册兼容旧版。5,223 节常规课有 32,498 道练习，740 组单元挑战有 7,566 道题。另有 3,404 篇阅读故事、27,048 道阅读理解题。全部练习合计 67,112 道，跨教材复用的内容按册统计。
+
+开发版使用 [v1.9.7 资源](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.7-ios-resources)和[逐册下载清单](apps/mobile/ChinaTextbookStudy/Resources/ondemand-manifest.json)。新版数据包包含该册教材、插图、勘误、新增配音和提示音频，基础录音沿用 v1.9.5 和 v1.9.6。安装前会校验两份文件的 SHA-256 和录音引用。旧版资源地址保留。
+
+旧版 [v1.9.3 教材与语音包](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.3-ios-resources) 覆盖 95 册教材。按生成记录，35,285 道练习标记为改写，4,275 道标记为保留。选择题占比从约 47% 降至约 27%。全部 39,560 道题的题干、选项与解析均有配音。[查看验收明细](docs/ios-resources-v1.9.3.md) · [查看逐册统计](docs/ios-resources-v1.9.3.csv)
+
+新版题库按题干重新比对，发现 v1.9.3 中另有 4,003 道标记为改写的练习仍沿用最初的题干。两组共 8,278 道已用 Luna High 重新出题并配音，保留原题目 ID。配对与排序在这批题中由 132 道增至 3,188 道。[查看 24 道新旧题对照](docs/luna-stems-8278.md)
+
+[下载 v1.9.6 逐册目录（JSON）](https://github.com/wuwangzhang1216/congcong-school/releases/download/v1.9.6-ios-resources/seed-index.json) · [五四制教材来源](docs/five-four-2026-10-27/README.md) · [五四制语文与精通英语补充说明](docs/local-content-2026-12-22.md)
 
 ## 从源码运行 iOS 版
 
-原生客户端用 SwiftUI 开发，需要 macOS、Xcode 16+ 和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。下面用 Homebrew 安装 XcodeGen。首次构建需要联网获取 ZIPFoundation。运行内置课程无需安装 Web 环境或下载全套资源。
+原生客户端用 SwiftUI 开发，需要 macOS、Xcode 16+ 和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。下面用 Homebrew 安装 XcodeGen。首次构建需要联网获取 ZIPFoundation，日常构建无需恢复旧版全库配音。
 
 ```sh
 git clone https://github.com/wuwangzhang1216/congcong-school.git
@@ -76,15 +86,15 @@ xcodegen generate
 open ChinaTextbookStudy.xcodeproj
 ```
 
-在 Xcode 中选择 `ChinaTextbookStudy` 和一个 iPhone 或 iPad 模拟器，按 **⌘R** 运行，按 **⌘U** 测试。首次打开时选一年级上册数学修订版，设好每日目标，跳过提醒就能开始第一课。
+在 Xcode 中选择 `ChinaTextbookStudy` 和一个 iPhone 或 iPad 模拟器，按 **⌘R** 运行，按 **⌘U** 测试。首次打开选择教材，设好每日目标后，点击下载所选课本。未联网时可以先用数感练习。
 
-直接安装请用 [App Store](https://apps.apple.com/cn/app/id6826962612)。GitHub 上的 `v1.9.1` 是教材和语音资源版本号，分册压缩包供 App 按需下载。另见[商店构建与验证记录](apps/mobile/APPSTORE.md)。
+直接安装请用 [App Store](https://apps.apple.com/cn/app/id6826962612)。GitHub 上的 `v1.9.7-ios-resources` 是新版教材和语音资源版本号，分册压缩包供 App 按需下载。另见[商店构建与验证记录](apps/mobile/APPSTORE.md)。
 
 <details>
 <summary>开发入口与测试</summary>
 
 - [原生界面](apps/mobile/ChinaTextbookStudy/Features)包含学习地图、课堂、听读、故事、错题本和商店。[判分与复习逻辑](apps/mobile/ChinaTextbookStudy/Domain)对应 Web 端的[共享逻辑](packages/core)。
-- [资源服务](apps/mobile/ChinaTextbookStudy/Services)负责内置教材安装、分册下载和 AAC 播放。工程由 [project.yml](apps/mobile/project.yml) 生成。
+- [资源服务](apps/mobile/ChinaTextbookStudy/Services)负责分册下载、离线校验和 AAC 播放。工程由 [project.yml](apps/mobile/project.yml) 生成。
 - [单元测试](apps/mobile/ChinaTextbookStudyTests)覆盖判分和资源升级。[界面测试](apps/mobile/ChinaTextbookStudyUITests)覆盖选书、答题、复习和结算。
 - 从源码构建时，可查看[当前分支内置的教材目录](apps/mobile/ChinaTextbookStudy/Resources/seed-index.json)，确认该版本包含哪些课本。
 
